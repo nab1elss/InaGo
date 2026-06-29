@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang InaGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar solid-navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="/">
+                    <h1>InaGo</h1>
+                    <p class="navbar-tagline">Jelajahi Keindahan Jawa Tengah</p>
+                </a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/destinasi" class="nav-link">Discover</a></li>
+                <li><a href="/about" class="nav-link active">About</a></li>
+                <li><a href="/admin" class="nav-link">Admin</a></li>
+                <li th:if="${session.user != null}"><a href="/profil" class="nav-link">Profil</a></li>
+                <li th:if="${session.user == null}"><a href="/login" class="nav-link">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div style="height: 100px;"></div>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-header text-center">
+                <h1 class="section-heading-gold" style="font-size: 48px;">Tentang InaGo</h1>
+                <p class="section-subheading" style="text-align: center;">Jelajahi Keindahan Jawa Tengah Bersama Kami</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <h2 class="section-heading-gold">Visi Kami</h2>
+                    <p>Menjadi platform terdepan dalam mempromosikan keindahan wisata Jawa Tengah kepada dunia, dengan fokus pada keberlanjutan dan edukasi budaya lokal.</p>
+                </div>
+                
+                <div class="about-card">
+                    <h2 class="section-heading-gold">Misi Kami</h2>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle gold-text"></i> Memberikan informasi akurat tentang destinasi wisata</li>
+                        <li><i class="fas fa-check-circle gold-text"></i> Mendukung ekonomi lokal komunitas</li>
+                        <li><i class="fas fa-check-circle gold-text"></i> Melestarikan warisan budaya Jawa Tengah</li>
+                        <li><i class="fas fa-check-circle gold-text"></i> Menciptakan pengalaman wisata yang berkesan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="about-team text-center" style="margin-top: 60px;">
+                <h2 class="section-heading-gold" style="text-align: center;">Tim Kami</h2>
+                <p style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                    InaGo dikembangkan oleh tim yang penuh semangat dan dedikasi tinggi terhadap pariwisata Indonesia, khususnya Jawa Tengah. Kami percaya bahwa setiap sudut Jawa Tengah memiliki cerita dan keindahan yang pantas untuk dibagikan kepada dunia.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4 class="gold-text">InaGo</h4>
+                <p style="color:rgba(255,255,255,0.85);">Jelajahi keindahan Jawa Tengah bersama kami</p>
+            </div>
+            <div class="footer-column">
+                <h5>Navigasi</h5>
+                <ul>
+                    <li><a href="/" style="color:rgba(255,255,255,0.85);">Home</a></li>
+                    <li><a href="/destinasi" style="color:rgba(255,255,255,0.85);">Discover</a></li>
+                    <li><a href="/about" style="color:rgba(255,255,255,0.85);">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Informasi</h5>
+                <ul>
+                    <li><a href="/admin" style="color:rgba(255,255,255,0.85);">Admin Panel</a></li>
+                    <li><a href="/kebijakan-privasi" style="color:rgba(255,255,255,0.85);">Kebijakan Privasi</a></li>
+                    <li><a href="/syarat-ketentuan" style="color:rgba(255,255,255,0.85);">Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Kontak & Social</h5>
+                <p style="color:rgba(255,255,255,0.85);"><i class="fas fa-phone gold-text"></i> 0814 6977 5583</p>
+                <p style="color:rgba(255,255,255,0.85);"><i class="fas fa-envelope gold-text"></i> info@inago.id</p>
+                <p style="color:rgba(255,255,255,0.85);"><i class="fas fa-map-marker-alt gold-text"></i> Jawa Tengah, Indonesia</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/____biil1?igsh=MTVmZHUxd3hmeXdk" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@str4ngerss_____?_r=1&_t=ZS-97ODFEXYcKa." target="_blank"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p style="color:rgba(255,255,255,0.85);">© 2026 <span class="gold-text">InaGo</span> | by <span style="font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:700; color:#D4AF37;">Nbl</span></p>
+        </div>
+    </footer>
+
+</body>
+</html>

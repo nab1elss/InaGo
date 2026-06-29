@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InaGo - Jelajahi Keindahan Jawa Tengah</title>
+    <meta name="description" content="Temukan destinasi terbaik, kuliner lezat, budaya yang kaya, dan pengalaman tak terlupakan di 4 wilayah eksotis Jawa Tengah.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-home">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>InaGo</h1>
+                <p class="navbar-tagline">Jelajahi Keindahan Jawa Tengah</p>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/" class="nav-link active">Home</a></li>
+                <li><a href="/destinasi" class="nav-link">Discover</a></li>
+                <li><a href="/about" class="nav-link">About</a></li>
+                <li><a href="/admin" class="nav-link">Admin</a></li>
+                <li th:if="${session.user != null}"><a href="/profil" class="nav-link">Profil</a></li>
+                <li th:if="${session.user != null}"><a href="/wishlist" class="nav-link">Wishlist</a></li>
+                <li th:if="${session.user == null}"><a href="/login" class="nav-link">Login</a></li>
+            </ul>
+            <div class="navbar-icons">
+                <button class="hamburger-menu" id="hamburgerBtn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-heading">
+                Jelajahi Keindahan <span class="gold-text">Jawa Tengah</span>
+            </h1>
+            <p class="hero-subheading">Temukan destinasi terbaik, kuliner lezat, budaya yang kaya, dan pengalaman tak terlupakan di 4 wilayah eksotis.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="window.location.href='/destinasi'">Jelajahi Sekarang <i class="fas fa-arrow-right" style="margin-left:8px;"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINATION CAROUSEL SECTION -->
+    <section class="destinations-section" id="destinations">
+        <div class="destinations-grid">
+            <div class="destination-card" onclick="window.location.href='/destinasi?wilayah=Banyumas'">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Banyumas" class="card-image">
+                <div class="card-overlay">
+                    <div class="card-content">
+                        <h3>Banyumas</h3>
+                        <p class="card-label">Jelajahi Destinasi</p>
+                    </div>
+                    <button class="card-arrow-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="destination-card" onclick="window.location.href='/destinasi?wilayah=Cilacap'">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Cilacap" class="card-image">
+                <div class="card-overlay">
+                    <div class="card-content">
+                        <h3>Cilacap</h3>
+                        <p class="card-label">Jelajahi Destinasi</p>
+                    </div>
+                    <button class="card-arrow-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="destination-card" onclick="window.location.href='/destinasi?wilayah=Kebumen'">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Kebumen" class="card-image">
+                <div class="card-overlay">
+                    <div class="card-content">
+                        <h3>Kebumen</h3>
+                        <p class="card-label">Jelajahi Destinasi</p>
+                    </div>
+                    <button class="card-arrow-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="destination-card" onclick="window.location.href='/destinasi?wilayah=Purbalingga'">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Purbalingga" class="card-image">
+                <div class="card-overlay">
+                    <div class="card-content">
+                        <h3>Purbalingga</h3>
+                        <p class="card-label">Jelajahi Destinasi</p>
+                    </div>
+                    <button class="card-arrow-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stats-card">
+                <div class="stats-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <div class="stats-number">4</div>
+                <div class="stats-label">Wilayah Eksotis</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-icon"><i class="fas fa-route"></i></div>
+                <div class="stats-number">100+</div>
+                <div class="stats-label">Destinasi Terbaik</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-icon"><i class="fas fa-star"></i></div>
+                <div class="stats-number">5000+</div>
+                <div class="stats-label">Review Positif</div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-icon"><i class="fas fa-users"></i></div>
+                <div class="stats-number">10K+</div>
+                <div class="stats-label">Wisatawan Puas</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR PLACES SECTION -->
+    <section class="popular-section">
+        <div class="section-header">
+            <div>
+                <p class="section-label">DESTINASI TERPOPULER</p>
+                <h2 class="section-heading">Tempat Wisata Pilihan</h2>
+            </div>
+            <a href="/destinasi" class="view-all-link">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="popular-carousel">
+            <div th:each="destinasi : ${topDestinations}" class="popular-card" th:onclick="'navigateToDestination(' + ${destinasi.id} + ')'">
+                <img th:src="${destinasi.gambarUrl != null ? destinasi.gambarUrl : '/images/placeholder.jpg'}" alt="Place" class="popular-image lazy" th:data-src="${destinasi.gambarUrl != null ? destinasi.gambarUrl : '/images/placeholder.jpg'}">
+                <div class="popular-card-info">
+                    <h4 th:text="${destinasi.nama}">Nama Destinasi</h4>
+                    <p th:text="${destinasi.wilayah}">Wilayah</p>
+                </div>
+                <button class="bookmark-btn" onclick="event.stopPropagation();"><i class="fas fa-bookmark"></i></button>
+            </div>
+            <div th:if="${#lists.isEmpty(topDestinations)}" style="padding: 2rem;">
+                <p>Belum ada destinasi populer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>InaGo</h4>
+                <p style="color:rgba(255,255,255,0.85);">Jelajahi keindahan Jawa Tengah bersama kami</p>
+            </div>
+            <div class="footer-column">
+                <h5>Navigasi</h5>
+                <ul>
+                    <li><a href="/" style="color:rgba(255,255,255,0.85);">Home</a></li>
+                    <li><a href="/destinasi?wilayah=Banyumas" style="color:rgba(255,255,255,0.85);">Banyumas</a></li>
+                    <li><a href="/destinasi?wilayah=Cilacap" style="color:rgba(255,255,255,0.85);">Cilacap</a></li>
+                    <li><a href="/destinasi?wilayah=Kebumen" style="color:rgba(255,255,255,0.85);">Kebumen</a></li>
+                    <li><a href="/destinasi?wilayah=Purbalingga" style="color:rgba(255,255,255,0.85);">Purbalingga</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Informasi</h5>
+                <ul>
+                    <li><a href="/destinasi" style="color:rgba(255,255,255,0.85);">Discover</a></li>
+                    <li><a href="/about" style="color:rgba(255,255,255,0.85);">About</a></li>
+                    <li><a href="/admin" style="color:rgba(255,255,255,0.85);">Admin</a></li>
+                    <li><a href="/kebijakan-privasi" style="color:rgba(255,255,255,0.85);">Kebijakan Privasi</a></li>
+                    <li><a href="/syarat-ketentuan" style="color:rgba(255,255,255,0.85);">Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Kontak & Social</h5>
+                <p style="color:rgba(255,255,255,0.85);"><i class="fas fa-phone" style="color:#D4AF37; margin-right:8px;"></i>0814 6977 5583</p>
+                <p style="color:rgba(255,255,255,0.85);"><i class="fas fa-envelope" style="color:#D4AF37; margin-right:8px;"></i>info@inago.id</p>
+                <p style="color:rgba(255,255,255,0.85);"><i class="fas fa-map-marker-alt" style="color:#D4AF37; margin-right:8px;"></i>Jawa Tengah, Indonesia</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/____biil1?igsh=MTVmZHUxd3hmeXdk" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@str4ngerss_____?_r=1&_t=ZS-97ODFEXYcKa." target="_blank"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p style="color:rgba(255,255,255,0.85);">© 2026 <span class="gold-text">InaGo</span> | by <span style="font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:700; color:#D4AF37;">Nbl</span></p>
+        </div>
+    </footer>
+
+    <!-- Main JS -->
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinasi Wisata - InaGo</title>
+    <meta name="description" content="Jelajahi destinasi wisata terbaik di Banyumas, Cilacap, Kebumen, dan Purbalingga">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        /* ===== DESTINASI PAGE STYLES ===== */
+        .page-wrapper { background: #F5F5F5; min-height: 100vh; }
+
+        /* TOP REGION HERO */
+        .region-hero {
+            background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+            padding: 140px 0 60px;
+            text-align: center;
+        }
+        .region-hero h1 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .region-hero p { color: rgba(255,255,255,0.7); font-size: 16px; }
+
+        /* REGION TABS */
+        .tabs-wrapper {
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+        }
+        .region-tabs {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 0; padding: 0;
+            gap: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+        .region-tabs li a {
+            display: block;
+            padding: 20px 40px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #666;
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .region-tabs li a:hover { color: #D4AF37; }
+        .region-tabs li a.active {
+            color: #D4AF37;
+            border-bottom-color: #D4AF37;
+        }
+
+        .category-wrapper {
+            background: #fff;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: center;
+            padding: 15px 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .category-btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            border: 1px solid #e0e0e0;
+            background: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .category-btn:hover {
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .category-btn.active {
+            background: #1a2332;
+            color: #D4AF37;
+            border-color: #D4AF37;
+            box-shadow: 0 4px 12px rgba(26,35,50,0.15);
+        }
+
+        /* DESTINATIONS GRID */
+        .destinations-section {
+            padding: 60px 0 80px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .section-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: #D4AF37;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .section-title-dest {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #1a2332;
+            margin-bottom: 10px;
+        }
+        .section-title-dest span { color: #D4AF37; }
+        .title-divider {
+            width: 60px; height: 3px;
+            background: #D4AF37;
+            margin-bottom: 40px;
+            border: none;
+        }
+
+        /* 3-COL GRID */
+        .dest-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        @media (max-width: 1024px) { .dest-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .dest-grid { grid-template-columns: 1fr; } }
+
+        .dest-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.35s ease;
+        }
+        .dest-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+        }
+        .dest-card-img-wrap { position: relative; overflow: hidden; height: 220px; }
+        .dest-card-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .dest-card:hover .dest-card-img { transform: scale(1.08); }
+        .dest-card-badge {
+            position: absolute; top: 14px; left: 14px;
+            background: rgba(26,35,50,0.85);
+            color: #D4AF37; font-size: 11px; font-weight: 700;
+            padding: 4px 12px; border-radius: 20px; text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dest-card-body { padding: 20px; }
+        .dest-card-body h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #1a2332;
+            margin-bottom: 6px;
+        }
+        .dest-location {
+            font-size: 13px; color: #999;
+            display: flex; align-items: center; gap: 5px;
+            margin-bottom: 14px;
+        }
+        .dest-location i { color: #D4AF37; }
+        .dest-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .dest-rating {
+            display: flex; align-items: center; gap: 5px;
+            font-size: 14px; font-weight: 600; color: #1a2332;
+        }
+        .dest-rating i { color: #D4AF37; font-size: 13px; }
+        .dest-rating .count { color: #999; font-weight: 400; font-size: 12px; }
+
+        .btn-explore-dest {
+            background: #D4AF37;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none; cursor: pointer;
+        }
+        .btn-explore-dest:hover {
+            background: #E6C75F;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212,175,55,0.4);
+        }
+
+        /* EMPTY STATE */
+        .empty-dest {
+            text-align: center; padding: 80px 20px; grid-column: 1/-1;
+        }
+        .empty-dest i { font-size: 60px; color: #D4AF37; opacity: 0.4; margin-bottom: 20px; }
+        .empty-dest h3 { color: #1a2332; margin-bottom: 10px; }
+        .empty-dest p { color: #999; }
+    </style>
+</head>
+<body class="page-wrapper">
+
+    <!-- NAVBAR -->
+    <nav class="navbar" style="position:fixed; width:100%; top:0; z-index:1000; background:#1a2332;">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="/" style="text-decoration:none; color:inherit;">
+                    <h1 style="font-size:28px; margin:0; color:#fff; font-family:'Playfair Display',serif;">InaGo</h1>
+                    <p class="navbar-tagline" style="font-size:11px; color:rgba(255,255,255,0.6); margin:0;">Jelajahi Keindahan Jawa Tengah</p>
+                </a>
+            </div>
+            <ul class="navbar-menu" style="display:flex; list-style:none; gap:32px; margin:0; padding:0;">
+                <li><a href="/" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px; transition:0.3s;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Home</a></li>
+                <li><a href="/destinasi" class="nav-link" style="color:#D4AF37; text-decoration:none; font-weight:600; font-size:15px; border-bottom:2px solid #D4AF37; padding-bottom:3px;">Discover</a></li>
+                <li><a href="/about" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">About</a></li>
+                <li th:if="${session.user != null}"><a href="/profil" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px; transition:0.3s;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Profil</a></li>
+                <li th:if="${session.user != null}"><a href="/wishlist" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px; transition:0.3s;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Wishlist</a></li>
+                <li th:if="${session.user == null}"><a href="/login" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Login</a></li>
+            </ul>
+            <div class="navbar-icons">
+                <button class="hamburger-menu" id="hamburgerBtn" style="display:none; background:none; border:none; cursor:pointer; flex-direction:column; gap:5px; padding:8px;">
+                    <span style="width:24px; height:2px; background:#fff; display:block;"></span>
+                    <span style="width:24px; height:2px; background:#fff; display:block;"></span>
+                    <span style="width:24px; height:2px; background:#fff; display:block;"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- REGION HERO -->
+    <div class="region-hero">
+        <h1>Jelajahi <span style="color:#D4AF37;">Destinasi</span> Wisata</h1>
+        <p>Temukan keindahan tersembunyi di 4 wilayah eksotis Jawa Tengah</p>
+    </div>
+
+    <!-- REGION TABS (STICKY) -->
+    <div class="tabs-wrapper">
+        <ul class="region-tabs">
+            <li><a href="/destinasi" th:classappend="${activeWilayah == null ? 'active' : ''}">Semua</a></li>
+            <li><a href="/destinasi?wilayah=Banyumas" th:classappend="${activeWilayah == 'Banyumas' ? 'active' : ''}">Banyumas</a></li>
+            <li><a href="/destinasi?wilayah=Cilacap" th:classappend="${activeWilayah == 'Cilacap' ? 'active' : ''}">Cilacap</a></li>
+            <li><a href="/destinasi?wilayah=Kebumen" th:classappend="${activeWilayah == 'Kebumen' ? 'active' : ''}">Kebumen</a></li>
+            <li><a href="/destinasi?wilayah=Purbalingga" th:classappend="${activeWilayah == 'Purbalingga' ? 'active' : ''}">Purbalingga</a></li>
+        </ul>
+        
+        <!-- SEARCH BAR -->
+        <div class="search-wrapper" style="max-width: 600px; margin: 15px auto 5px; padding: 0 20px;">
+            <form action="/destinasi" method="get" style="display: flex; gap: 8px;">
+                <input type="hidden" name="wilayah" th:value="${activeWilayah}" th:if="${activeWilayah != null}">
+                <div style="position: relative; flex: 1;">
+                    <input type="text" name="keyword" th:value="${keyword}" placeholder="Cari nama wisata, kuliner, alam, sejarah..." 
+                           style="width: 100%; padding: 12px 20px 12px 45px; border-radius: 30px; border: 1.5px solid #e0e0e0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; outline: none; transition: 0.3s; background: #fff;"
+                           onfocus="this.style.borderColor='#D4AF37'" onblur="this.style.borderColor='#e0e0e0'">
+                    <i class="fas fa-search" style="position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #999;"></i>
+                </div>
+                <button type="submit" class="btn-explore-dest" style="border-radius: 30px; padding: 12px 28px; font-weight: 700; height: 100%;">Cari</button>
+            </form>
+        </div>
+
+        <!-- CATEGORY SUB-TABS -->
+        <div class="category-wrapper">
+            <button class="category-btn active" data-category="all">Semua Kategori</button>
+            <button class="category-btn" data-category="Wisata Alam">Wisata Alam</button>
+            <button class="category-btn" data-category="Wisata Kuliner">Wisata Kuliner</button>
+            <button class="category-btn" data-category="Wisata Budaya & Sejarah">Wisata Budaya & Sejarah</button>
+        </div>
+    </div>
+
+    <!-- DESTINATIONS GRID -->
+    <section class="destinations-section">
+        <div class="container">
+            <span class="section-label">Pilihan Wisata Terbaik</span>
+            <h2 class="section-title-dest" th:if="${activeWilayah != null}">Destinasi <span th:text="${activeWilayah}">Wilayah</span></h2>
+            <h2 class="section-title-dest" th:if="${activeWilayah == null}">Semua <span>Destinasi</span></h2>
+            <hr class="title-divider">
+
+            <div class="dest-grid">
+                <div th:each="dest : ${destinasiList}" class="dest-card" th:data-category="${dest.kategori}">
+                    <div class="dest-card-img-wrap">
+                        <img th:src="${dest.gambarUrl != null ? dest.gambarUrl : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'}"
+                             th:alt="${dest.nama}" class="dest-card-img">
+                        <span class="dest-card-badge" th:text="${dest.wilayah}">Wilayah</span>
+                    </div>
+                    <div class="dest-card-body">
+                        <h3 th:text="${dest.nama}">Nama Destinasi</h3>
+                        <p class="dest-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span th:text="${dest.lokasi != null ? dest.lokasi : dest.wilayah + ', Jawa Tengah'}">Lokasi</span>
+                        </p>
+                        <div class="dest-card-footer">
+                            <div class="dest-rating">
+                                <i class="fas fa-star"></i>
+                                <span th:text="${dest.rating != null ? #numbers.formatDecimal(dest.rating, 1, 1) : '4.8'}">4.8</span>
+                                <span class="count">(<span th:text="${dest.reviewCount != null ? dest.reviewCount : 0}">0</span> ulasan)</span>
+                            </div>
+                            <a th:href="@{/destinasi/{id}(id=${dest.id})}" class="btn-explore-dest">EXPLORE</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(destinasiList)}" class="empty-dest">
+                    <i class="fas fa-compass"></i>
+                    <h3 th:text="${keyword != null && !keyword.isEmpty() ? 'Tidak ada hasil untuk &quot;' + keyword + '&quot;' : 'Belum ada destinasi di wilayah ini'}">Belum ada destinasi</h3>
+                    <p th:text="${keyword != null && !keyword.isEmpty() ? 'Silakan coba dengan kata kunci pencarian yang lain atau pilih kategori berbeda' : 'Silakan pilih wilayah lain atau kunjungi lagi nanti'}">Keterangan kosong</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background:#1a2332; color:#fff; padding:60px 0 0;">
+        <div style="max-width:1200px; margin:0 auto; padding:0 20px; display:grid; grid-template-columns:repeat(4,1fr); gap:40px;">
+            <div>
+                <h4 style="font-family:'Playfair Display',serif; color:#D4AF37; font-size:28px; margin-bottom:12px;">InaGo</h4>
+                <p style="color:rgba(255,255,255,0.85); font-size:14px; line-height:1.7;">Jelajahi keindahan Jawa Tengah bersama kami. Platform wisata terdepan untuk pengalaman tak terlupakan.</p>
+            </div>
+            <div>
+                <h5 style="color:#fff; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Navigasi</h5>
+                <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:10px;"><a href="/" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Home</a></li>
+                    <li style="margin-bottom:10px;"><a href="/destinasi?wilayah=Banyumas" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Banyumas</a></li>
+                    <li style="margin-bottom:10px;"><a href="/destinasi?wilayah=Cilacap" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Cilacap</a></li>
+                    <li style="margin-bottom:10px;"><a href="/destinasi?wilayah=Kebumen" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Kebumen</a></li>
+                    <li style="margin-bottom:10px;"><a href="/destinasi?wilayah=Purbalingga" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Purbalingga</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 style="color:#fff; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Informasi</h5>
+                <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:10px;"><a href="/about" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Tentang Kami</a></li>
+                    <li style="margin-bottom:10px;"><a href="/admin" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Admin Panel</a></li>
+                    <li style="margin-bottom:10px;"><a href="/kebijakan-privasi" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Kebijakan Privasi</a></li>
+                    <li style="margin-bottom:10px;"><a href="/syarat-ketentuan" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 style="color:#fff; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Ikuti Kami</h5>
+                <div style="display:flex; gap:15px; margin-bottom:20px;">
+                    <a href="https://www.instagram.com/____biil1?igsh=MTVmZHUxd3hmeXdk" target="_blank" style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; color:#D4AF37; text-decoration:none; transition:0.3s;" onmouseover="this.style.background='#D4AF37'; this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.color='#D4AF37'"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@str4ngerss_____?_r=1&_t=ZS-97ODFEXYcKa." target="_blank" style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; color:#D4AF37; text-decoration:none; transition:0.3s;" onmouseover="this.style.background='#D4AF37'; this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.color='#D4AF37'"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <p style="color:rgba(255,255,255,0.85); font-size:13px;"><i class="fas fa-phone" style="color:#D4AF37; margin-right:8px;"></i>0814 6977 5583</p>
+                <p style="color:rgba(255,255,255,0.85); font-size:13px; margin-top:8px;"><i class="fas fa-envelope" style="color:#D4AF37; margin-right:8px;"></i>info@inago.id</p>
+                <p style="color:rgba(255,255,255,0.85); font-size:13px; margin-top:8px;"><i class="fas fa-map-marker-alt" style="color:#D4AF37; margin-right:8px;"></i>Jawa Tengah, Indonesia</p>
+            </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.1); margin-top:50px; padding:20px; text-align:center;">
+            <p style="color:rgba(255,255,255,0.85); font-size:13px; margin:0;">
+                © 2026 <span style="color:#D4AF37; font-weight:700;">InaGo</span> | by <span style="font-weight:700; color:#D4AF37;">Nbl</span>
+            </p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const destCards = document.querySelectorAll('.dest-card');
+            const emptyState = document.querySelector('.empty-dest');
+
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const cat = btn.getAttribute('data-category');
+                    let visibleCount = 0;
+
+                    destCards.forEach(card => {
+                        const cardCat = card.getAttribute('data-category');
+                        if (cat === 'all' || cardCat === cat) {
+                            card.style.display = 'block';
+                            visibleCount++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    if (emptyState) {
+                        if (visibleCount === 0) {
+                            emptyState.style.display = 'block';
+                        } else {
+                            emptyState.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi - InaGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8F9FA; color: #333; }
+        .policy-container { max-width: 800px; margin: 120px auto 60px; padding: 40px; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .policy-header { border-bottom: 2px solid #D4AF37; padding-bottom: 20px; margin-bottom: 30px; }
+        .policy-header h1 { font-family: 'Playfair Display', serif; color: #1a2332; font-size: 36px; margin: 0; }
+        .policy-header p { color: #999; font-size: 13px; margin: 8px 0 0 0; }
+        .policy-content h2 { font-size: 20px; color: #1a2332; margin-top: 25px; margin-bottom: 12px; font-weight: 700; }
+        .policy-content p { font-size: 15px; color: #555; line-height: 1.8; margin-bottom: 16px; }
+        .btn-back-home { display: inline-flex; align-items: center; gap: 8px; background: #1a2332; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; transition: 0.3s; margin-top: 20px; }
+        .btn-back-home:hover { background: #D4AF37; color: #1a2332; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" style="position:fixed; width:100%; top:0; z-index:1000; background:#1a2332;">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="/" style="text-decoration:none; color:inherit;">
+                    <h1 style="font-size:28px; margin:0; color:#fff; font-family:'Playfair Display',serif;">InaGo</h1>
+                    <p class="navbar-tagline" style="font-size:11px; color:rgba(255,255,255,0.6); margin:0;">Jelajahi Keindahan Jawa Tengah</p>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="policy-container">
+        <div class="policy-header">
+            <h1>Kebijakan Privasi</h1>
+            <p>Terakhir Diperbarui: 21 Juni 2026</p>
+        </div>
+        <div class="policy-content">
+            <p>Selamat datang di InaGo. Kami sangat menghargai privasi Anda dan berkomitmen untuk melindungi data pribadi Anda. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan membagikan informasi Anda saat menggunakan situs kami.</p>
+            
+            <h2>1. Informasi yang Kami Kumpulkan</h2>
+            <p>Kami mengumpulkan informasi saat Anda mendaftar di situs kami, masuk ke akun Anda, atau menulis ulasan destinasi. Informasi yang dikumpulkan mencakup nama Anda, alamat email, nomor telepon, dan data aktivitas kunjungan Anda di web.</p>
+            
+            <h2>2. Penggunaan Informasi</h2>
+            <p>Setiap informasi yang kami kumpulkan dari Anda dapat digunakan untuk mempersonalisasi pengalaman Anda, meningkatkan kualitas situs web kami, meningkatkan layanan pelanggan, dan memproses transaksi/ulasan yang Anda kirimkan.</p>
+            
+            <h2>3. Perlindungan Informasi Anda</h2>
+            <p>Kami menerapkan berbagai langkah keamanan untuk menjaga keamanan informasi pribadi Anda. Kami menggunakan enkripsi canggih untuk melindungi informasi sensitif yang dikirimkan secara online.</p>
+            
+            <h2>4. Persetujuan Anda</h2>
+            <p>Dengan menggunakan situs kami, Anda dengan ini menyetujui Kebijakan Privasi kami dan menyepakati ketentuan-ketentuannya secara penuh.</p>
+            
+            <a href="/" class="btn-back-home"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="background:#1a2332; color:#fff; padding:30px 20px; text-align:center; font-size:13px; border-top:1px solid rgba(255,255,255,0.1);">
+        <p>© 2026 <span style="color:#D4AF37; font-weight:700;">InaGo</span> | by <span style="font-weight:700; color:#D4AF37;">Nbl</span></p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${destinasi.nama + ' - InaGo'}">Detail - InaGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; color: #333; }
+
+        /* NAVBAR */
+        .detail-nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: #1a2332;
+            padding: 0 40px;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 80px;
+        }
+        .detail-nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .detail-nav-brand h1 { font-family: 'Playfair Display', serif; color: #fff; font-size: 26px; margin: 0; }
+        .detail-nav-brand p { color: rgba(255,255,255,0.6); font-size: 11px; margin: 0; }
+        .detail-nav-links { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+        .detail-nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+        .detail-nav-links a:hover, .detail-nav-links a.active { color: #D4AF37; }
+
+        /* BANNER */
+        .detail-banner {
+            height: 600px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            margin-top: 80px;
+        }
+        .detail-banner::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(26,35,50,0.85) 0%, rgba(26,35,50,0.2) 60%, transparent 100%);
+        }
+        .banner-text {
+            position: absolute; bottom: 60px; left: 60px; z-index: 2;
+        }
+        .banner-breadcrumb { color: rgba(255,255,255,0.7); font-size: 13px; margin-bottom: 12px; }
+        .banner-breadcrumb a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        .banner-breadcrumb a:hover { color: #D4AF37; }
+        .banner-breadcrumb .sep { margin: 0 8px; }
+        .banner-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #fff; font-size: 52px; margin: 0 0 15px 0; line-height: 1.1; }
+        .banner-meta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .banner-rating { display: flex; align-items: center; gap: 6px; }
+        .banner-stars { color: #D4AF37; font-size: 16px; }
+        .banner-rating-text { color: #fff; font-weight: 600; font-size: 18px; }
+        .banner-review-count { color: rgba(255,255,255,0.7); font-size: 14px; }
+        .banner-wilayah {
+            background: rgba(212,175,55,0.2); border: 1px solid #D4AF37;
+            color: #D4AF37; padding: 5px 16px; border-radius: 20px;
+            font-size: 13px; font-weight: 600;
+        }
+
+        /* CONTENT AREA */
+        .detail-content { background: #f8f9fa; padding: 0 0 80px; }
+        .detail-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+        /* GALLERY */
+        .gallery-section {
+            background: #1a2332; padding: 30px 0;
+        }
+        .gallery-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        .gallery-scroll {
+            display: flex; gap: 12px; overflow-x: auto;
+            padding-bottom: 10px; scroll-snap-type: x mandatory;
+        }
+        .gallery-scroll::-webkit-scrollbar { height: 6px; }
+        .gallery-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 3px; }
+        .gallery-scroll::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+        .gallery-img {
+            flex-shrink: 0; width: 280px; height: 180px;
+            object-fit: cover; border-radius: 10px;
+            scroll-snap-align: start; cursor: pointer;
+            transition: transform 0.3s; border: 2px solid transparent;
+        }
+        .gallery-img:hover { transform: scale(1.03); border-color: #D4AF37; }
+
+        /* 3-COL LAYOUT */
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 50px;
+            padding-top: 50px;
+        }
+        @media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; } }
+
+        /* LEFT - MAIN INFO */
+        .detail-main {}
+        .section-gold-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px; color: #1a2332;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #D4AF37;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+        .detail-desc { color: #555; line-height: 1.9; font-size: 15px; }
+        .detail-desc p { margin-bottom: 16px; }
+
+        .info-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
+        .info-card {
+            background: #fff; border-radius: 10px; padding: 16px 20px;
+            display: flex; align-items: center; gap: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .info-card-icon {
+            width: 44px; height: 44px; border-radius: 10px;
+            background: rgba(212,175,55,0.12);
+            display: flex; align-items: center; justify-content: center;
+            color: #D4AF37; font-size: 18px; flex-shrink: 0;
+        }
+        .info-card-text label { display: block; font-size: 11px; color: #999; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .info-card-text span { font-size: 15px; font-weight: 600; color: #1a2332; }
+
+        /* RIGHT - SIDEBAR */
+        .detail-sidebar {}
+        .map-card {
+            background: #fff; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 20px;
+        }
+        .map-header { background: #1a2332; padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
+        .map-header i { color: #D4AF37; }
+        .map-header span { color: #fff; font-weight: 600; font-size: 14px; }
+        .map-body { height: 300px; }
+        .map-body iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        .action-card {
+            background: #fff; border-radius: 12px; padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .btn-booking-full {
+            display: block; width: 100%; text-align: center;
+            background: #D4AF37; color: #fff;
+            padding: 14px; border-radius: 8px;
+            font-weight: 700; text-decoration: none;
+            font-size: 15px; transition: 0.3s; margin-bottom: 12px;
+        }
+        .btn-booking-full:hover { background: #E6C75F; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212,175,55,0.4); }
+        .btn-review-full {
+            display: block; width: 100%; text-align: center;
+            background: transparent; color: #D4AF37;
+            padding: 13px; border-radius: 8px; border: 2px solid #D4AF37;
+            font-weight: 700; text-decoration: none; font-size: 15px;
+            transition: 0.3s; cursor: pointer;
+        }
+        .btn-review-full:hover { background: rgba(212,175,55,0.08); }
+
+        /* REVIEWS */
+        .reviews-section { margin-top: 50px; }
+        .reviews-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .overall-rating { display: flex; align-items: center; gap: 20px; }
+        .rating-big { font-size: 56px; font-weight: 700; color: #1a2332; line-height: 1; }
+        .rating-stars-big { color: #D4AF37; font-size: 22px; margin-bottom: 4px; }
+        .rating-info { color: #999; font-size: 13px; }
+
+        .review-list { display: flex; flex-direction: column; gap: 20px; }
+        .review-item {
+            background: #fff; border-radius: 12px; padding: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .review-top { display: flex; gap: 16px; margin-bottom: 12px; }
+        .reviewer-avatar {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #D4AF37; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 700; font-size: 18px; flex-shrink: 0;
+        }
+        .reviewer-info h4 { margin: 0 0 4px 0; font-size: 15px; color: #1a2332; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; }
+        .review-stars-row { color: #D4AF37; font-size: 13px; }
+        .review-date { color: #bbb; font-size: 12px; margin-left: 8px; }
+        .review-text { color: #666; line-height: 1.7; font-size: 14px; margin: 0; }
+        .no-reviews { text-align: center; padding: 50px; background: #fff; border-radius: 12px; color: #999; }
+
+        /* MODAL */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 5000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .modal-backdrop.open { opacity: 1; pointer-events: all; }
+        .modal-box { background: #fff; border-radius: 16px; padding: 40px; width: 100%; max-width: 480px; transform: translateY(20px); transition: 0.3s; }
+        .modal-backdrop.open .modal-box { transform: translateY(0); }
+        .modal-box h3 { font-family: 'Playfair Display', serif; color: #1a2332; font-size: 24px; margin: 0 0 24px 0; }
+        .modal-close-btn { position: absolute; top: 0; right: 0; background: none; border: none; font-size: 24px; cursor: pointer; color: #999; padding: 8px; }
+        .form-group { margin-bottom: 18px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: #333; margin-bottom: 8px; }
+        .form-control { width: 100%; padding: 12px; border: 1.5px solid #e0e0e0; border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; transition: 0.3s; }
+        .form-control:focus { outline: none; border-color: #D4AF37; }
+        .star-select { display: flex; gap: 8px; }
+        .star-select input { display: none; }
+        .star-select label { font-size: 28px; color: #ddd; cursor: pointer; transition: 0.2s; }
+        .star-select input:checked ~ label, .star-select label:hover, .star-select label:hover ~ label { color: #D4AF37; }
+        .star-select { flex-direction: row-reverse; justify-content: flex-end; }
+        .btn-submit { width: 100%; padding: 14px; background: #D4AF37; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.3s; }
+        .btn-submit:hover { background: #E6C75F; }
+
+        /* DESTINASI SERUPA GRID & CARD */
+        .similar-section { margin-top: 60px; margin-bottom: 30px; }
+        .dest-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 1024px) { .dest-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .dest-grid { grid-template-columns: 1fr; } }
+
+        .dest-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .dest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+        .dest-card-img-wrap { position: relative; overflow: hidden; height: 160px; }
+        .dest-card-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .dest-card:hover .dest-card-img { transform: scale(1.08); }
+        .dest-card-badge {
+            position: absolute; top: 12px; left: 12px;
+            background: rgba(26,35,50,0.85);
+            color: #D4AF37; font-size: 10px; font-weight: 700;
+            padding: 3px 10px; border-radius: 20px; text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .dest-card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .dest-card-body h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #1a2332;
+            margin: 0 0 6px 0;
+            line-height: 1.3;
+        }
+        .dest-location {
+            font-size: 12px; color: #999;
+            display: flex; align-items: center; gap: 5px;
+            margin-bottom: 12px;
+        }
+        .dest-location i { color: #D4AF37; }
+        .dest-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            margin-top: auto;
+        }
+        .dest-rating {
+            display: flex; align-items: center; gap: 4px;
+            font-size: 13px; font-weight: 600; color: #1a2332;
+        }
+        .dest-rating i { color: #D4AF37; font-size: 12px; }
+        .dest-rating .count { color: #999; font-weight: 400; font-size: 11px; }
+
+        .btn-explore-dest {
+            background: #D4AF37;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none; cursor: pointer;
+        }
+        .btn-explore-dest:hover {
+            background: #E6C75F;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="detail-nav">
+        <a href="/" class="detail-nav-brand">
+            <div>
+                <h1>InaGo</h1>
+                <p>Jelajahi Keindahan Jawa Tengah</p>
+            </div>
+        </a>
+        <ul class="detail-nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/destinasi" class="active">Discover</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/admin">Admin</a></li>
+            <li th:if="${session.user != null}"><a href="/profil">Profil</a></li>
+            <li th:if="${session.user != null}"><a href="/wishlist">Wishlist</a></li>
+            <li th:if="${session.user == null}"><a href="/login">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- BANNER -->
+    <section class="detail-banner" th:style="'background-image: url(' + (${destinasi.gambarUrl != null ? destinasi.gambarUrl : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80'}) + ');'">
+        <div class="banner-text">
+            <div class="banner-breadcrumb">
+                <a href="/">Home</a>
+                <span class="sep">›</span>
+                <a href="/destinasi">Discover</a>
+                <span class="sep">›</span>
+                <a th:href="@{/destinasi(wilayah=${destinasi.wilayah})}" th:text="${destinasi.wilayah}">Wilayah</a>
+                <span class="sep">›</span>
+                <span th:text="${destinasi.nama}">Nama</span>
+            </div>
+            <h1 class="banner-title" th:text="${destinasi.nama}">Nama Destinasi</h1>
+            <div class="banner-meta">
+                <div class="banner-rating">
+                    <div class="banner-stars">
+                        <i class="fas fa-star" th:each="i : ${#numbers.sequence(1, 5)}"
+                           th:class="${i <= (destinasi.rating != null ? destinasi.rating.intValue() : 5) ? 'fas fa-star' : 'far fa-star'}"></i>
+                    </div>
+                    <span class="banner-rating-text" th:text="${destinasi.rating != null ? #numbers.formatDecimal(destinasi.rating, 1, 1) : '5.0'}">4.8</span>
+                    <span class="banner-review-count">(<span th:text="${destinasi.reviewCount != null ? destinasi.reviewCount : 0}">0</span> ulasan)</span>
+                </div>
+                <span class="banner-wilayah" th:text="${destinasi.wilayah}">Wilayah</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <div class="gallery-section">
+        <div class="gallery-inner">
+            <div class="gallery-scroll">
+                <img th:if="${destinasi.gambarUrl}" th:src="${destinasi.gambarUrl}" class="gallery-img" th:alt="${destinasi.nama}">
+                <img th:if="${destinasi.linkGambar1}" th:src="${destinasi.linkGambar1}" class="gallery-img" alt="Gallery">
+                <img th:if="${destinasi.linkGambar2}" th:src="${destinasi.linkGambar2}" class="gallery-img" alt="Gallery">
+                <img th:if="${destinasi.linkGambar3}" th:src="${destinasi.linkGambar3}" class="gallery-img" alt="Gallery">
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL CONTENT -->
+    <div class="detail-content">
+        <div class="detail-inner">
+            <div class="detail-layout">
+
+                <!-- LEFT: MAIN INFO -->
+                <div class="detail-main">
+                    <h2 class="section-gold-heading">Tentang Destinasi</h2>
+                    <div class="detail-desc" th:utext="${destinasi.deskripsiSejarah != null && !destinasi.deskripsiSejarah.isEmpty() ? destinasi.deskripsiSejarah : '<p>Destinasi indah ini menawarkan pengalaman wisata yang tak terlupakan. Keindahan alam dan kekayaan budaya setempat menjadikan tempat ini wajib dikunjungi saat berwisata ke Jawa Tengah.</p>'}">
+                    </div>
+
+                    <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16px; color:#1a2332; margin: 30px 0 16px 0; text-transform:uppercase; letter-spacing:2px;">Informasi Kunjungan</h3>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="info-card-icon"><i class="fas fa-ticket-alt"></i></div>
+                            <div class="info-card-text">
+                                <label>Harga Tiket Masuk</label>
+                                <span th:text="${destinasi.hargaTiket != null ? destinasi.hargaTiket : 'Gratis / Hubungi pengelola'}">Harga</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-icon"><i class="far fa-clock"></i></div>
+                            <div class="info-card-text">
+                                <label>Jam Operasional</label>
+                                <span th:text="${destinasi.jamBuka != null ? destinasi.jamBuka : 'Setiap hari'}">Jam Buka</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-icon"><i class="fas fa-map-pin"></i></div>
+                            <div class="info-card-text">
+                                <label>Lokasi</label>
+                                <span th:text="${destinasi.lokasi != null ? destinasi.lokasi : destinasi.wilayah + ', Jawa Tengah'}">Lokasi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: SIDEBAR -->
+                <div class="detail-sidebar">
+                    <!-- MAP -->
+                    <div class="map-card">
+                        <div class="map-header">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Peta Lokasi GPS</span>
+                        </div>
+                        <div class="map-body" th:if="${destinasi.linkMaps != null && !destinasi.linkMaps.isEmpty()}" th:utext="${destinasi.linkMaps}"></div>
+                        <div class="map-body" th:unless="${destinasi.linkMaps != null && !destinasi.linkMaps.isEmpty()}">
+                            <iframe th:src="'https://www.google.com/maps/search/' + ${#strings.replace(destinasi.nama + ' ' + destinasi.wilayah, ' ', '+')} + '/@-7.5,109.3,12z'" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="action-card">
+                        <a th:href="'https://www.google.com/maps/dir/?api=1&destination=' + ${#strings.replace(destinasi.lokasi, ' ', '+')}" target="_blank" class="btn-booking-full" id="btnDirections" style="background:#27AE60; border-color:#27AE60; color:#fff; text-decoration:none; margin-bottom: 12px;">
+                            <i class="fas fa-route" style="margin-right:8px;"></i>Dapatkan Rute (Maps)
+                        </a>
+                        <button class="btn-review-full" onclick="openModal()" style="margin-bottom: 12px; width: 100%;">
+                            <i class="fas fa-star" style="margin-right:8px;"></i>Tulis Ulasan
+                        </button>
+                        
+                        <!-- WISHLIST (Simpan) -->
+                        <form action="/wishlist/toggle" method="post" class="m-0" th:if="${session.user != null}">
+                            <input type="hidden" name="destinasiId" th:value="${destinasi.id}">
+                            <button type="submit" class="btn-review-full" style="width: 100%; display: block; margin-bottom: 12px; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 8px; border: 2px solid #e0e0e0; background: #fff; cursor: pointer; color: #333;" th:styleappend="${inWishlist} ? 'color: #e74c3c; border-color: #ffcccc; background: #fff5f5;' : 'color: #333;'">
+                                <i class="fa-heart" th:classappend="${inWishlist} ? 'fas text-danger' : 'far'" style="margin-right:8px;"></i>
+                                <span th:text="${inWishlist} ? 'Hapus dari Favorit' : 'Simpan ke Favorit'">Simpan ke Favorit</span>
+                            </button>
+                        </form>
+                        <a href="/login" class="btn-review-full text-center" style="width: 100%; display: block; margin-bottom: 12px; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 8px; border: 2px solid #e0e0e0; background: #fff; text-decoration: none; color: #333;" th:if="${session.user == null}">
+                            <i class="far fa-heart" style="margin-right:8px;"></i>Simpan ke Favorit
+                        </a>
+
+                        <!-- BAGIKAN (Share) -->
+                        <div style="margin-top: 15px; border-top: 1px solid #f0f0f0; padding-top: 15px;">
+                            <label style="display:block; font-size:11px; color:#999; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; text-align:center;">Bagikan Destinasi</label>
+                            <div style="display:flex; justify-content:center; gap:10px;">
+                                <a th:href="'https://api.whatsapp.com/send?text=Lihat+destinasi+ini+di+InaGo:+http://localhost:8080/destinasi/' + ${destinasi.id}" target="_blank" style="width:40px; height:40px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; color:#fff; text-decoration:none; font-size:18px;" title="Bagikan ke WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a th:href="'https://twitter.com/intent/tweet?text=Lihat+destinasi+ini+di+InaGo:&url=http://localhost:8080/destinasi/' + ${destinasi.id}" target="_blank" style="width:40px; height:40px; border-radius:50%; background:#1DA1F2; display:flex; align-items:center; justify-content:center; color:#fff; text-decoration:none; font-size:18px;" title="Bagikan ke X/Twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <button onclick="navigator.share({title: document.title, url: window.location.href}).catch(() => { navigator.clipboard.writeText(window.location.href); alert('Link disalin ke clipboard!'); })" style="width:40px; height:40px; border-radius:50%; background:#758694; border:none; display:flex; align-items:center; justify-content:center; color:#fff; cursor:pointer; font-size:16px;" title="Salin Link / Share">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMLAR DESTINATIONS (Destinasi Serupa) -->
+            <div class="similar-section" th:if="${similarDestinations != null && !similarDestinations.isEmpty()}">
+                <span class="section-gold-heading">Destinasi Serupa</span>
+                <div class="dest-grid" style="margin-top: 20px;">
+                    <div th:each="dest : ${similarDestinations}" class="dest-card">
+                        <div class="dest-card-img-wrap">
+                            <img th:src="${dest.gambarUrl != null ? dest.gambarUrl : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'}"
+                                 th:alt="${dest.nama}" class="dest-card-img">
+                            <span class="dest-card-badge" th:text="${dest.wilayah}">Wilayah</span>
+                        </div>
+                        <div class="dest-card-body">
+                            <h3 th:text="${dest.nama}">Nama Destinasi</h3>
+                            <p class="dest-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span th:text="${dest.lokasi != null ? dest.lokasi : dest.wilayah + ', Jawa Tengah'}">Lokasi</span>
+                            </p>
+                            <div class="dest-card-footer">
+                                <div class="dest-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span th:text="${dest.rating != null ? #numbers.formatDecimal(dest.rating, 1, 1) : '4.8'}">4.8</span>
+                                    <span class="count">(<span th:text="${dest.reviewCount != null ? dest.reviewCount : 0}">0</span> ulasan)</span>
+                                </div>
+                                <a th:href="@{/destinasi/{id}(id=${dest.id})}" class="btn-explore-dest">EXPLORE</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEWS -->
+            <div class="reviews-section" id="reviews">
+                <div class="reviews-header">
+                    <div class="overall-rating">
+                        <div class="rating-big" th:text="${destinasi.rating != null ? #numbers.formatDecimal(destinasi.rating, 1, 1) : '5.0'}">4.8</div>
+                        <div>
+                            <div class="rating-stars-big">
+                                <i class="fas fa-star" th:each="i : ${#numbers.sequence(1, 5)}" th:class="${i <= (destinasi.rating != null ? destinasi.rating.intValue() : 5) ? 'fas fa-star' : 'far fa-star'}"></i>
+                            </div>
+                             <div class="rating-info"><span th:text="${destinasi.reviewCount != null ? destinasi.reviewCount : 0}">0</span> ulasan pengunjung</div>
+                        </div>
+                    </div>
+                    <button class="btn-review-full" onclick="openModal()" style="width:auto; padding:12px 24px;">
+                        <i class="fas fa-pen" style="margin-right:8px;"></i>Tulis Ulasan
+                    </button>
+                </div>
+
+                <div class="review-list">
+                    <div th:each="r : ${ratings}" class="review-item">
+                        <div class="review-top">
+                            <div style="width:50px; height:50px; border-radius:50%; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#888; font-size:20px; flex-shrink:0;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="reviewer-info">
+                                <h4 th:text="${r.reviewerName != null ? r.reviewerName : 'Anonymous'}">Nama</h4>
+                                <div>
+                                    <span class="review-stars-row">
+                                        <i class="fas fa-star" th:each="i : ${#numbers.sequence(1, r.rating)}"></i>
+                                        <i class="far fa-star" th:each="i : ${#numbers.sequence(1, 5 - r.rating)}" th:if="${r.rating < 5}"></i>
+                                    </span>
+                                    <span class="review-date" th:text="${r.createdAt != null ? #temporals.format(r.createdAt, 'dd MMM yyyy, HH:mm') : ''}">Tanggal</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text" th:text="${r.reviewText}">Review text</p>
+                    </div>
+                    <div th:if="${#lists.isEmpty(ratings)}" class="no-reviews">
+                        <i class="fas fa-comments" style="font-size:40px; color:#D4AF37; opacity:0.4; display:block; margin-bottom:16px;"></i>
+                        <p>Belum ada ulasan. Jadilah yang pertama memberikan ulasan!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REVIEW MODAL -->
+    <div id="reviewModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+        <div class="modal-box" style="position:relative;">
+            <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+            <h3>Tulis Ulasan Anda</h3>
+            <form th:action="@{/admin/rating/add}" method="post">
+                <input type="hidden" name="destinasiId" th:value="${destinasi.id}">
+                <div class="form-group">
+                    <label class="form-label">Rating</label>
+                    <div class="star-select">
+                        <input type="radio" id="s5" name="rating" value="5"><label for="s5">★</label>
+                        <input type="radio" id="s4" name="rating" value="4"><label for="s4">★</label>
+                        <input type="radio" id="s3" name="rating" value="3" checked><label for="s3">★</label>
+                        <input type="radio" id="s2" name="rating" value="2"><label for="s2">★</label>
+                        <input type="radio" id="s1" name="rating" value="1"><label for="s1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ulasan Lengkap</label>
+                    <textarea name="reviewText" class="form-control" rows="4" placeholder="Ceritakan pengalaman wisata Anda..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Kirim Ulasan</button>
+            </form>
+        </div>
+    </div>
+
+    <footer style="background:#1a2332; color:#fff; padding:60px 0 0; margin-top:0;">
+        <div style="max-width:1200px; margin:0 auto; padding:0 40px; display:grid; grid-template-columns:repeat(4,1fr); gap:40px;">
+            <div>
+                <h4 style="font-family:'Playfair Display',serif; color:#D4AF37; font-size:28px; margin-bottom:12px;">InaGo</h4>
+                <p style="color:rgba(255,255,255,0.85); font-size:14px; line-height:1.7;">Jelajahi keindahan Jawa Tengah bersama kami. Platform wisata terdepan untuk pengalaman tak terlupakan.</p>
+            </div>
+            <div>
+                <h5 style="color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Wilayah</h5>
+                <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:10px;"><a href="/destinasi?wilayah=Banyumas" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Banyumas</a></li>
+                    <li style="margin-bottom:10px;"><a href="/destinasi?wilayah=Cilacap" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Cilacap</a></li>
+                    <li style="margin-bottom:10px;"><a href="/destinasi?wilayah=Kebumen" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Kebumen</a></li>
+                    <li style="margin-bottom:10px;"><a href="/destinasi?wilayah=Purbalingga" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Purbalingga</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 style="color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Informasi</h5>
+                <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:10px;"><a href="/" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Home</a></li>
+                    <li style="margin-bottom:10px;"><a href="/about" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Tentang Kami</a></li>
+                    <li style="margin-bottom:10px;"><a href="/admin" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Admin Panel</a></li>
+                    <li style="margin-bottom:10px;"><a href="/kebijakan-privasi" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Kebijakan Privasi</a></li>
+                    <li style="margin-bottom:10px;"><a href="/syarat-ketentuan" style="color:rgba(255,255,255,0.85); text-decoration:none; font-size:14px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.85)'">Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 style="color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:2px; margin-bottom:20px;">Ikuti Kami</h5>
+                <div style="display:flex; gap:12px; margin-bottom:20px;">
+                    <a href="https://www.instagram.com/____biil1?igsh=MTVmZHUxd3hmeXdk" target="_blank" style="width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; color:#D4AF37; text-decoration:none;"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@str4ngerss_____?_r=1&_t=ZS-97ODFEXYcKa." target="_blank" style="width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; color:#D4AF37; text-decoration:none;"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <p style="color:rgba(255,255,255,0.85); font-size:13px;"><i class="fas fa-phone" style="color:#D4AF37; margin-right:8px;"></i>0814 6977 5583</p>
+                <p style="color:rgba(255,255,255,0.85); font-size:13px; margin-top:8px;"><i class="fas fa-envelope" style="color:#D4AF37; margin-right:8px;"></i>info@inago.id</p>
+                <p style="color:rgba(255,255,255,0.85); font-size:13px; margin-top:8px;"><i class="fas fa-map-marker-alt" style="color:#D4AF37; margin-right:8px;"></i>Jawa Tengah, Indonesia</p>
+            </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.1); margin-top:50px; padding:20px; text-align:center;">
+            <p style="color:rgba(255,255,255,0.85); font-size:13px; margin:0;">
+                © 2026 <span style="color:#D4AF37; font-weight:700;">InaGo</span> | by <span style="font-weight:700; color:#D4AF37;">Nbl</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function openModal() {
+            document.getElementById('reviewModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            document.getElementById('reviewModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        
+        // Dynamically refine Google Maps directions button with exact coordinates if available
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnDirections = document.getElementById('btnDirections');
+            if (btnDirections) {
+                const mapBody = document.querySelector('.map-body iframe');
+                if (mapBody) {
+                    const src = mapBody.getAttribute('src');
+                    if (src) {
+                        const match = src.match(/[?&]q=([^&]+)/);
+                        if (match) {
+                            const query = decodeURIComponent(match[1]);
+                            // If the query is a coordinate pair (lat,lng), use it directly
+                            if (/^-?\d+\.\d+,-?\d+\.\d+$/.test(query)) {
+                                btnDirections.setAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=' + query);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

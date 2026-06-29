@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - InaGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-container {
+            max-width: 500px;
+            width: 90%;
+            margin: 120px auto 60px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+            overflow: hidden;
+        }
+
+        .profile-header {
+            background: #1a2332;
+            padding: 40px 30px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .profile-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin: 0 0 8px 0;
+            color: #fff;
+        }
+
+        .profile-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .profile-avatar-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #D4AF37;
+            color: #1a2332;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+            border: 4px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .profile-body {
+            padding: 30px 40px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a2332;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 15px 13px 46px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+            transition: 0.3s;
+            background: #fff;
+            color: #333;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-error {
+            background-color: #fdf2f2;
+            border: 1px solid #f8b4b4;
+            color: #c81e1e;
+        }
+
+        .alert-success {
+            background-color: #f3faf7;
+            border: 1px solid #def7ec;
+            color: #03543f;
+        }
+
+        .btn-update {
+            width: 100%;
+            padding: 14px;
+            background: #D4AF37;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-update:hover {
+            background: #E6C75F;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(212,175,55,0.3);
+        }
+
+        .btn-logout-outline {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 13px;
+            background: transparent;
+            color: #c81e1e;
+            border: 1.5px solid #f8b4b4;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-logout-outline:hover {
+            background: #fdf2f2;
+            border-color: #c81e1e;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" style="position:fixed; width:100%; top:0; z-index:1000; background:#1a2332;">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="/" style="text-decoration:none; color:inherit;">
+                    <h1 style="font-size:28px; margin:0; color:#fff; font-family:'Playfair Display',serif;">InaGo</h1>
+                    <p class="navbar-tagline" style="font-size:11px; color:rgba(255,255,255,0.6); margin:0;">Jelajahi Keindahan Jawa Tengah</p>
+                </a>
+            </div>
+            <ul class="navbar-menu" style="display:flex; list-style:none; gap:32px; margin:0; padding:0;">
+                <li><a href="/" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px; transition:0.3s;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Home</a></li>
+                <li><a href="/destinasi" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px; transition:0.3s;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Discover</a></li>
+                <li><a href="/about" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">About</a></li>
+                <li><a href="/admin" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Admin</a></li>
+                <li><a href="/profil" class="nav-link" style="color:#D4AF37; text-decoration:none; font-weight:600; font-size:15px; border-bottom:2px solid #D4AF37; padding-bottom:3px;">Profil</a></li>
+                <li><a href="/wishlist" class="nav-link" style="color:rgba(255,255,255,0.8); text-decoration:none; font-weight:600; font-size:15px;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Wishlist</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PROFILE BOX -->
+    <div class="profile-container">
+        <div class="profile-header">
+            <!-- Menampilkan inisial nama depan di avatar bulatan -->
+            <div class="profile-avatar-circle" th:text="${#strings.substring(user.nama, 0, 1).toUpperCase()}">U</div>
+            <h2 th:text="${user.nama}">Nama Pengguna</h2>
+            <p th:text="${user.email}">user@mail.com</p>
+        </div>
+
+        <div class="profile-body">
+            <!-- Alert Berhasil -->
+            <div th:if="${success}" class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <span th:text="${success}">Pesan sukses</span>
+            </div>
+
+            <!-- Alert Gagal -->
+            <div th:if="${error}" class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span th:text="${error}">Pesan error</span>
+            </div>
+
+            <form th:action="@{/profil/update}" method="post">
+                <div class="form-group">
+                    <label class="form-label">Nama Lengkap</label>
+                    <div class="input-group">
+                        <i class="fas fa-user-edit"></i>
+                        <input type="text" name="nama" class="form-control" th:value="${user.nama}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nomor WhatsApp / HP</label>
+                    <div class="input-group">
+                        <i class="fas fa-phone"></i>
+                        <input type="text" name="noHp" class="form-control" th:value="${user.noHp}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Alamat Email</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" name="email" class="form-control" th:value="${user.email}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Ganti Password (Opsional)</label>
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="password" name="password" class="form-control" placeholder="Biarkan kosong jika tidak ingin diubah">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-update">Simpan Perubahan</button>
+            </form>
+
+            <div style="margin: 20px 0; border-top: 1px solid #f0f0f0;"></div>
+
+            <a th:href="@{/logout}" class="btn-logout-outline">
+                <i class="fas fa-sign-out-alt" style="margin-right:8px;"></i>Keluar Akun (Logout)
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

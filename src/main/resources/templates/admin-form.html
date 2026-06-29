@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${destinasi.id != null ? 'Edit Destinasi' : 'Tambah Destinasi'} + ' - Admin InaGo'">Form - Admin InaGo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f0f2f5; display: flex; }
+
+        /* SIDEBAR */
+        .sidebar { width: 260px; background: #1a2332; min-height: 100vh; position: fixed; top: 0; left: 0; z-index: 100; display: flex; flex-direction: column; }
+        .sidebar-brand { padding: 30px 24px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .sidebar-brand h1 { font-family: 'Playfair Display', serif; color: #D4AF37; font-size: 28px; margin: 0 0 4px 0; }
+        .sidebar-brand p { color: rgba(255,255,255,0.5); font-size: 11px; }
+        .sidebar-nav { padding: 20px 0; flex: 1; }
+        .nav-section-label { padding: 12px 24px 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.3); }
+        .sidebar-link { display: flex; align-items: center; gap: 14px; padding: 13px 24px; color: rgba(255,255,255,0.65); text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.25s; border-left: 3px solid transparent; }
+        .sidebar-link:hover { background: rgba(255,255,255,0.06); color: #fff; border-left-color: rgba(212,175,55,0.5); }
+        .sidebar-link.active { background: rgba(212,175,55,0.1); color: #D4AF37; border-left-color: #D4AF37; font-weight: 600; }
+        .sidebar-link i { width: 18px; text-align: center; }
+        .sidebar-footer { padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+        .sidebar-footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; display: flex; align-items: center; gap: 10px; transition: 0.3s; }
+        .sidebar-footer a:hover { color: #e74c3c; }
+
+        /* MAIN */
+        .main-wrap { margin-left: 260px; flex: 1; }
+        .topbar { background: #fff; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        .topbar h2 { font-size: 20px; color: #1a2332; font-family: 'Playfair Display', serif; }
+
+        .content-area { padding: 32px; }
+
+        .form-card { background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); max-width: 900px; }
+
+        .form-section-title {
+            font-size: 14px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px; color: #D4AF37;
+            padding-bottom: 12px; border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 24px; margin-top: 36px;
+        }
+        .form-section-title:first-of-type { margin-top: 0; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .form-full { grid-column: 1 / -1; }
+
+        .form-group { margin-bottom: 0; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: #333; margin-bottom: 8px; }
+        .form-control {
+            width: 100%; padding: 12px 14px;
+            border: 1.5px solid #e5e5e5; border-radius: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px;
+            transition: 0.3s; background: #fafafa; color: #333;
+        }
+        .form-control:focus { outline: none; border-color: #D4AF37; background: #fff; box-shadow: 0 0 0 3px rgba(212,175,55,0.1); }
+        textarea.form-control { resize: vertical; }
+
+        .img-preview { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-top: 10px; display: none; border: 2px solid #f0f0f0; }
+
+        .form-help { font-size: 12px; color: #aaa; margin-top: 6px; }
+
+        .maps-preview { width: 100%; height: 200px; border-radius: 8px; overflow: hidden; margin-top: 10px; display: none; }
+        .maps-preview iframe { width: 100%; height: 100%; border: none; }
+
+        .form-actions { display: flex; gap: 16px; margin-top: 40px; padding-top: 28px; border-top: 1px solid #f0f0f0; }
+        .btn-save { background: #D4AF37; color: #fff; padding: 14px 40px; border: none; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 10px; }
+        .btn-save:hover { background: #E6C75F; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212,175,55,0.4); }
+        .btn-cancel { background: #f5f5f5; color: #666; padding: 14px 28px; border: none; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .btn-cancel:hover { background: #ebebeb; }
+
+        select.form-control option { padding: 8px; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>InaGo</h1>
+            <p>Admin Control Panel</p>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Main</div>
+            <a href="/admin/dashboard" class="sidebar-link"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="/admin/destinasi/create" class="sidebar-link active"><i class="fas fa-plus-circle"></i> Tambah Destinasi</a>
+            <div class="nav-section-label" style="margin-top:16px;">Site</div>
+            <a href="/" target="_blank" class="sidebar-link"><i class="fas fa-external-link-alt"></i> Lihat Website</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrap">
+        <div class="topbar">
+            <h2 th:text="${destinasi.id != null ? '✏️ Edit Destinasi' : '➕ Tambah Destinasi Baru'}">Form Destinasi</h2>
+        </div>
+
+        <div class="content-area">
+            <div class="form-card">
+                <form th:action="${destinasi.id != null ? '/admin/destinasi/' + destinasi.id + '/update' : '/admin/destinasi/create'}" method="post">
+
+                    <!-- INFORMASI DASAR -->
+                    <div class="form-section-title">Informasi Dasar</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nama Destinasi *</label>
+                            <input type="text" name="nama" th:value="${destinasi.nama}" class="form-control" placeholder="cth: Pantai Teluk Penyu" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Wilayah *</label>
+                            <select name="wilayah" class="form-control" required>
+                                <option value="">-- Pilih Wilayah --</option>
+                                <option value="Banyumas" th:selected="${destinasi.wilayah == 'Banyumas'}">Banyumas</option>
+                                <option value="Cilacap" th:selected="${destinasi.wilayah == 'Cilacap'}">Cilacap</option>
+                                <option value="Kebumen" th:selected="${destinasi.wilayah == 'Kebumen'}">Kebumen</option>
+                                <option value="Purbalingga" th:selected="${destinasi.wilayah == 'Purbalingga'}">Purbalingga</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kategori</label>
+                            <input type="text" name="kategori" th:value="${destinasi.kategori}" class="form-control" placeholder="cth: Pantai, Wisata Alam, Sejarah...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Lokasi / Alamat</label>
+                            <input type="text" name="lokasi" th:value="${destinasi.lokasi}" class="form-control" placeholder="cth: Cilacap Selatan, Cilacap, Jawa Tengah">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Harga Tiket Masuk</label>
+                            <input type="text" name="hargaTiket" th:value="${destinasi.hargaTiket}" class="form-control" placeholder="cth: Rp 15.000 - Rp 25.000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Jam Operasional</label>
+                            <input type="text" name="jamBuka" th:value="${destinasi.jamBuka}" class="form-control" placeholder="cth: 07:00 - 18:00 WIB">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Rating Awal (1.0 – 5.0)</label>
+                            <input type="number" name="rating" th:value="${destinasi.rating}" class="form-control" step="0.1" min="1" max="5" placeholder="cth: 4.8">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Jumlah Ulasan</label>
+                            <input type="number" name="reviewCount" th:value="${destinasi.reviewCount}" class="form-control" placeholder="cth: 128">
+                        </div>
+                    </div>
+
+                    <!-- DESKRIPSI -->
+                    <div class="form-section-title">Deskripsi & Sejarah</div>
+                    <div class="form-group" style="margin-bottom:20px;">
+                        <label class="form-label">Deskripsi Singkat (untuk kartu destinasi)</label>
+                        <textarea name="deskripsi" rows="2" class="form-control" placeholder="Deskripsi singkat yang tampil di card..." th:text="${destinasi.deskripsi}"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi Lengkap & Sejarah (HTML diperbolehkan)</label>
+                        <textarea name="deskripsiSejarah" rows="8" class="form-control" placeholder="&lt;p&gt;Ceritakan sejarah dan informasi lengkap destinasi ini...&lt;/p&gt;" th:text="${destinasi.deskripsiSejarah}"></textarea>
+                        <p class="form-help">Gunakan tag HTML seperti &lt;p&gt;, &lt;strong&gt;, &lt;em&gt; untuk format teks yang lebih kaya.</p>
+                    </div>
+
+                    <!-- GAMBAR -->
+                    <div class="form-section-title">Link Gambar</div>
+                    <div class="form-grid">
+                        <div class="form-group form-full">
+                            <label class="form-label">🖼️ Gambar Utama / Banner (URL)</label>
+                            <input type="text" name="gambarUrl" th:value="${destinasi.gambarUrl}" class="form-control" placeholder="https://images.unsplash.com/..." id="mainImgInput" oninput="previewImg(this, 'mainImgPreview')">
+                            <img id="mainImgPreview" class="img-preview" alt="Preview Gambar Utama">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">📷 Galeri 1 (URL)</label>
+                            <input type="text" name="linkGambar1" th:value="${destinasi.linkGambar1}" class="form-control" placeholder="https://..." id="img1" oninput="previewImg(this, 'prev1')">
+                            <img id="prev1" class="img-preview" alt="Galeri 1">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">📷 Galeri 2 (URL)</label>
+                            <input type="text" name="linkGambar2" th:value="${destinasi.linkGambar2}" class="form-control" placeholder="https://..." id="img2" oninput="previewImg(this, 'prev2')">
+                            <img id="prev2" class="img-preview" alt="Galeri 2">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">📷 Galeri 3 (URL)</label>
+                            <input type="text" name="linkGambar3" th:value="${destinasi.linkGambar3}" class="form-control" placeholder="https://..." id="img3" oninput="previewImg(this, 'prev3')">
+                            <img id="prev3" class="img-preview" alt="Galeri 3">
+                        </div>
+                    </div>
+
+                    <!-- GOOGLE MAPS -->
+                    <div class="form-section-title">Google Maps GPS</div>
+                    <div class="form-group">
+                        <label class="form-label">🗺️ Embed Code Google Maps (iframe)</label>
+                        <textarea name="linkMaps" rows="5" class="form-control" id="mapsInput" oninput="previewMaps()" placeholder="&lt;iframe src=&quot;https://www.google.com/maps/embed?...&quot; ...&gt;&lt;/iframe&gt;" th:text="${destinasi.linkMaps}"></textarea>
+                        <p class="form-help">
+                            Cara mendapatkan: Buka <strong>Google Maps</strong> → Cari lokasi → Klik <strong>Share</strong> → Tab <strong>Embed a map</strong> → Copy kode &lt;iframe&gt;
+                        </p>
+                        <div class="maps-preview" id="mapsPreview"></div>
+                    </div>
+
+                    <!-- TOMBOL AKSI -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-save"></i>
+                            <span th:text="${destinasi.id != null ? 'Update Destinasi' : 'Simpan Destinasi'}">Simpan</span>
+                        </button>
+                        <a href="/admin/dashboard" class="btn-cancel"><i class="fas fa-arrow-left"></i> Kembali</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function previewImg(input, previewId) {
+            const preview = document.getElementById(previewId);
+            if (input.value) {
+                preview.src = input.value;
+                preview.style.display = 'block';
+                preview.onerror = () => preview.style.display = 'none';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        function previewMaps() {
+            const val = document.getElementById('mapsInput').value.trim();
+            const preview = document.getElementById('mapsPreview');
+            if (val && val.includes('<iframe')) {
+                preview.innerHTML = val;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // Auto-preview existing values on load
+        window.addEventListener('load', () => {
+            ['mainImgInput', 'img1', 'img2', 'img3'].forEach((id, i) => {
+                const el = document.getElementById(id);
+                const pids = ['mainImgPreview', 'prev1', 'prev2', 'prev3'];
+                if (el && el.value) previewImg(el, pids[i]);
+            });
+            previewMaps();
+        });
+    </script>
+</body>
+</html>

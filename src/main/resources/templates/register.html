@@ -56,6 +56,16 @@
             font-size: 0.95rem;
             transition: all 0.25s ease;
         }
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4) !important;
+        }
+        .form-control:-webkit-autofill,
+        .form-control:-webkit-autofill:hover, 
+        .form-control:-webkit-autofill:focus,
+        .form-control:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
+            -webkit-text-fill-color: #fff !important;
+        }
         .form-control:focus {
             background: rgba(255, 255, 255, 0.08);
             border-color: #D4AF37;

@@ -11,3 +11,4 @@ public class InaGoApplication {
         SpringApplication.run(InaGoApplication.class, args);
     }
 }   
+

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jelajahi Destinasi | InaGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div class="navbar-brand">
+          <a href="index.html" style="text-decoration: none">
+            <h1>InaGo</h1>
+            <p class="navbar-tagline">Jelajahi Keindahan Jawa Tengah</p>
+          </a>
+        </div>
+
+        <ul class="navbar-menu" id="navbarMenu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="explore.html?daerah=Banyumas" class="nav-link">Banyumas</a></li>
+          <li><a href="explore.html?daerah=Cilacap" class="nav-link">Cilacap</a></li>
+          <li><a href="explore.html?daerah=Kebumen" class="nav-link">Kebumen</a></li>
+          <li><a href="explore.html?daerah=Purbalingga" class="nav-link">Purbalingga</a></li>
+          <li><a href="explore.html" class="nav-link active">Explore</a></li>
+        </ul>
+
+        <div class="navbar-icons">
+          <button class="search-btn" type="button" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+          <button
+            class="hamburger-menu"
+            id="hamburgerBtn"
+            type="button"
+            aria-label="Menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="explore-hero">
+      <h1>Jelajahi Destinasi <span class="gold-text">Jawa Tengah</span></h1>
+      <p>
+        Cari dan filter destinasi wisata alam, kuliner legendaris, sejarah, dan
+        budaya di Banyumas, Cilacap, Kebumen, serta Purbalingga.
+      </p>
+    </header>
+
+    <main class="explore-container">
+      <div class="explore-toolbar">
+        <input
+          type="text"
+          id="exploreSearch"
+          placeholder="Cari nama tempat wisata atau kuliner..."
+        />
+        <select id="regionFilter" aria-label="Filter Wilayah">
+          <option value="Semua">Semua Wilayah</option>
+          <option value="Banyumas">Banyumas</option>
+          <option value="Cilacap">Cilacap</option>
+          <option value="Kebumen">Kebumen</option>
+          <option value="Purbalingga">Purbalingga</option>
+        </select>
+        <select id="categoryFilter" aria-label="Filter Kategori">
+          <option value="Semua">Semua Kategori</option>
+          <option value="Wisata Alam">Wisata Alam</option>
+          <option value="Kuliner">Kuliner</option>
+          <option value="Sejarah">Sejarah</option>
+          <option value="Budaya">Budaya</option>
+        </select>
+        <select id="sortFilter" aria-label="Urutkan">
+          <option value="rating">Rating Tertinggi</option>
+          <option value="nama">Nama (A - Z)</option>
+        </select>
+      </div>
+
+      <div class="explore-count" id="exploreCount"></div>
+      <div class="explore-grid" id="exploreGrid"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <p>© 2026 InaGo | Created &amp; Designed by Nabil</p>
+      </div>
+    </footer>
+
+    <div class="search-modal" id="searchModal">
+      <div class="search-modal-box">
+        <div class="search-modal-header">
+          <h3>Cari Destinasi</h3>
+          <button class="search-modal-close" id="closeSearchModal" aria-label="Tutup">&times;</button>
+        </div>
+        <input
+          type="text"
+          id="modalSearchInput"
+          class="search-modal-input"
+          placeholder="Ketik nama destinasi, daerah, atau kategori..."
+        />
+        <div class="search-modal-results" id="modalSearchResults"></div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/demo.js"></script>
+  </body>
+</html>

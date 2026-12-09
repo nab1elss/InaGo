@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InaGo | Jelajahi Keindahan Jawa Tengah</title>
+    <meta
+      name="description"
+      content="InaGo - Jelajahi keindahan Jawa Tengah: Banyumas, Cilacap, Kebumen, dan Purbalingga."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div class="navbar-brand">
+          <a href="index.html" style="text-decoration: none">
+            <h1>InaGo</h1>
+            <p class="navbar-tagline">Jelajahi Keindahan Jawa Tengah</p>
+          </a>
+        </div>
+
+        <ul class="navbar-menu" id="navbarMenu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="explore.html?daerah=Banyumas" class="nav-link">Banyumas</a></li>
+          <li><a href="explore.html?daerah=Cilacap" class="nav-link">Cilacap</a></li>
+          <li><a href="explore.html?daerah=Kebumen" class="nav-link">Kebumen</a></li>
+          <li><a href="explore.html?daerah=Purbalingga" class="nav-link">Purbalingga</a></li>
+          <li><a href="#discover" class="nav-link">Discover</a></li>
+          <li><a href="explore.html" class="nav-link">Explore</a></li>
+        </ul>
+
+        <div class="navbar-icons">
+          <button class="search-btn" type="button" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+          <button
+            class="hamburger-menu"
+            id="hamburgerBtn"
+            type="button"
+            aria-label="Menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-heading">
+          Jelajahi Keindahan <span class="gold-text">Jawa Tengah</span>
+        </h1>
+        <p class="hero-subheading">
+          Temukan destinasi terbaik, kuliner lezat, budaya yang kaya, dan
+          pengalaman tak terlupakan di 4 wilayah eksotis.
+        </p>
+        <div class="hero-buttons">
+          <button
+            class="btn btn-primary"
+            type="button"
+            onclick="scrollToDestinations()"
+          >
+            Jelajahi Sekarang
+          </button>
+          <button
+            class="btn btn-outline"
+            type="button"
+            onclick="window.location.href='explore.html'"
+          >
+            Lihat Destinasi
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-section" id="discover">
+      <div class="stats-grid">
+        <article class="stats-card">
+          <div class="stats-icon"><i class="fa-regular fa-compass"></i></div>
+          <h3 class="stats-number">4</h3>
+          <p class="stats-label">Wilayah Eksotis</p>
+        </article>
+        <article class="stats-card">
+          <div class="stats-icon"><i class="fa-regular fa-map"></i></div>
+          <h3 class="stats-number" id="statDestCount">81+</h3>
+          <p class="stats-label">Destinasi Terbaik</p>
+        </article>
+        <article class="stats-card">
+          <div class="stats-icon"><i class="fa-regular fa-star"></i></div>
+          <h3 class="stats-number" id="statReviewCount">5K+</h3>
+          <p class="stats-label">Review Positif</p>
+        </article>
+        <article class="stats-card">
+          <div class="stats-icon"><i class="fa-regular fa-user"></i></div>
+          <h3 class="stats-number">10K+</h3>
+          <p class="stats-label">Wisatawan Puas</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="destinations-section" id="destinations">
+      <div class="destinations-grid" id="destinationsGrid"></div>
+    </section>
+
+    <section class="popular-section">
+      <div class="section-header">
+        <div>
+          <p class="section-label">DESTINASI TERPOPULER</p>
+          <h2 class="section-heading">Tempat Wisata Pilihan</h2>
+        </div>
+        <a href="explore.html" class="view-all-link">
+          Lihat Semua <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="popular-carousel" id="popularCarousel"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h4>InaGo</h4>
+          <p>Jelajahi keindahan Jawa Tengah bersama kami</p>
+        </div>
+
+        <div class="footer-column">
+          <h5>Navigasi</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="explore.html?daerah=Banyumas">Banyumas</a></li>
+            <li><a href="explore.html?daerah=Cilacap">Cilacap</a></li>
+            <li><a href="explore.html?daerah=Kebumen">Kebumen</a></li>
+            <li><a href="explore.html?daerah=Purbalingga">Purbalingga</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h5>Informasi</h5>
+          <ul>
+            <li><a href="#discover">Discover</a></li>
+            <li><a href="explore.html">Explore Semua</a></li>
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat &amp; Ketentuan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h5>Kontak &amp; Social</h5>
+          <p>+62 812 3456 7890</p>
+          <p>info@inago.id</p>
+          <p>Jawa Tengah, Indonesia</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 InaGo | Created &amp; Designed by Nabil</p>
+      </div>
+    </footer>
+
+    <div class="search-modal" id="searchModal">
+      <div class="search-modal-box">
+        <div class="search-modal-header">
+          <h3>Cari Destinasi</h3>
+          <button class="search-modal-close" id="closeSearchModal" aria-label="Tutup">&times;</button>
+        </div>
+        <input
+          type="text"
+          id="modalSearchInput"
+          class="search-modal-input"
+          placeholder="Ketik nama destinasi, daerah, atau kategori..."
+        />
+        <div class="search-modal-results" id="modalSearchResults"></div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/demo.js"></script>
+  </body>
+</html>
